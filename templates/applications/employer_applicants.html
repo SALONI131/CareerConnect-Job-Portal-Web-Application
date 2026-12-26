@@ -1,0 +1,658 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .applicants-page {
+        background: #f5f6fb;
+        min-height: 85vh;
+        padding: 40px 0;
+    }
+
+    .page-header {
+        background: linear-gradient(120deg, #172747, #384f91, #6656bd);
+        color: white;
+        padding: 32px;
+        border-radius: 17px;
+        margin-bottom: 28px;
+    }
+
+    .page-header h2 {
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .page-header p {
+        color: #dce3f8;
+        margin-bottom: 0;
+    }
+
+    .back-button {
+        border-radius: 9px;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e9ecf4;
+        border-radius: 15px;
+        padding: 24px;
+        height: 100%;
+        box-shadow: 0 6px 20px rgba(30, 45, 80, .04);
+    }
+
+    .stat-card h6 {
+        color: #78839a;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .stat-card h3 {
+        color: #263d78;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 0;
+    }
+
+    .applicants-card {
+        background: white;
+        border: 1px solid #e9ecf4;
+        border-radius: 17px;
+        padding: 27px;
+        box-shadow: 0 6px 20px rgba(30, 45, 80, .04);
+    }
+
+    .section-heading {
+        color: #172747;
+        font-weight: 800;
+    }
+
+    .filter-box {
+        background: #f8f9fd;
+        border: 1px solid #edf0f5;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .filter-box label {
+        color: #34415c;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .filter-box .form-control,
+    .filter-box .form-select {
+        min-height: 43px;
+        border: 1px solid #dfe3ed;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    .filter-box .form-control:focus,
+    .filter-box .form-select:focus {
+        border-color: #6656bd;
+        box-shadow: 0 0 0 .2rem rgba(102, 86, 189, .12);
+    }
+
+    .search-button,
+    .clear-button {
+        min-height: 43px;
+        border-radius: 8px;
+        font-weight: 650;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .applicants-table {
+        min-width: 1150px;
+        margin-bottom: 0;
+    }
+
+    .applicants-table th {
+        background: #263d78;
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 15px 12px;
+        white-space: nowrap;
+    }
+
+    .applicants-table td {
+        color: #46516a;
+        font-size: 13px;
+        padding: 15px 12px;
+        vertical-align: middle;
+    }
+
+    .applicants-table tbody tr:hover {
+        background: #f8f8ff;
+    }
+
+    .candidate-link {
+        color: #51469d;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .candidate-link:hover {
+        color: #263d78;
+        text-decoration: underline;
+    }
+
+    .applicants-table .form-select {
+        min-width: 125px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    .applicants-table .btn {
+        white-space: nowrap;
+        border-radius: 7px;
+    }
+
+    .resume-cell {
+        min-width: 165px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        padding: 45px 15px;
+        text-align: center;
+        color: #78839a;
+    }
+
+    .empty-state h5 {
+        color: #263d78;
+        font-weight: 750;
+    }
+
+    .table-help {
+        color: #78839a;
+        font-size: 12px;
+    }
+
+    @media(max-width: 767px) {
+
+        .applicants-page {
+            padding: 25px 0;
+        }
+
+        .page-header {
+            padding: 23px;
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+        }
+
+        .applicants-card {
+            padding: 17px;
+        }
+
+        .stat-card {
+            padding: 18px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+        }
+
+        .filter-box {
+            padding: 15px;
+        }
+
+        .back-button {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="applicants-page">
+
+    <div class="container-fluid px-3 px-md-4 px-lg-5">
+
+        <!-- Page Header -->
+
+        <div class="page-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+                    <h2>Manage Applicants</h2>
+
+                    <p>
+                        View and manage candidates who applied for your jobs.
+                    </p>
+                </div>
+
+                <a href="{% url 'employer_dashboard' %}"
+                   class="btn btn-outline-light back-button">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Applicant Statistics -->
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                <div class="stat-card">
+                    <h6>TOTAL APPLICANTS</h6>
+                    <h3>{{ total_applicants }}</h3>
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                <div class="stat-card">
+                    <h6>MATCHING APPLICANTS</h6>
+                    <h3>{{ filtered_applicants }}</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Applicants List -->
+
+        <div class="applicants-card">
+
+            <h5 class="section-heading mb-4">
+                Applicants List
+            </h5>
+
+
+            <!-- Search and Filter -->
+
+            <form method="GET"
+                  action="{% url 'employer_applicants' %}"
+                  class="filter-box">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-12 col-md-5">
+
+                        <label for="search">
+                            Search Candidate
+                        </label>
+
+                        <input
+                            type="text"
+                            name="search"
+                            id="search"
+                            class="form-control"
+                            placeholder="Enter username or email"
+                            value="{{ search_query }}"
+                        >
+
+                    </div>
+
+                    <div class="col-12 col-md-4">
+
+                        <label for="status">
+                            Application Status
+                        </label>
+
+                        <select name="status"
+                                id="status"
+                                class="form-select">
+
+                            <option value="">All Statuses</option>
+
+                            <option value="pending"
+                                {% if selected_status == 'pending' %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="reviewed"
+                                {% if selected_status == 'reviewed' %}selected{% endif %}>
+                                Reviewed
+                            </option>
+
+                            <option value="shortlisted"
+                                {% if selected_status == 'shortlisted' %}selected{% endif %}>
+                                Shortlisted
+                            </option>
+
+                            <option value="rejected"
+                                {% if selected_status == 'rejected' %}selected{% endif %}>
+                                Rejected
+                            </option>
+
+                            <option value="selected"
+                                {% if selected_status == 'selected' %}selected{% endif %}>
+                                Selected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-6 col-md-1">
+
+                        <button type="submit"
+                                class="btn btn-primary search-button w-100">
+                            Search
+                        </button>
+
+                    </div>
+
+                    <div class="col-6 col-md-2">
+
+                        <a href="{% url 'employer_applicants' %}"
+                           class="btn btn-outline-secondary clear-button w-100">
+                            Clear
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+
+            <!-- Applicants Table Heading -->
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                <span class="fw-semibold text-dark">
+                    Applicant Details
+                </span>
+
+                <span class="table-help">
+                    On mobile, swipe horizontally to view all columns.
+                </span>
+
+            </div>
+
+
+            <!-- Applicants Table -->
+
+            <div class="table-responsive">
+
+                <table class="table table-hover applicants-table align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Email</th>
+                            <th>Job Title</th>
+                            <th>Resume</th>
+                            <th>Cover Letter</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                            <th>Applied Date</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+
+                            <!-- Candidate -->
+
+                            <td>
+                                <a href="{% url 'applicant_profile' application.id %}"
+                                   class="candidate-link">
+                                    {{ application.candidate.username }}
+                                </a>
+                            </td>
+
+
+                            <!-- Email -->
+
+                            <td>
+                                {{ application.candidate.email }}
+                            </td>
+
+
+                            <!-- Job Title -->
+
+                            <td>
+                                {{ application.job.title }}
+                            </td>
+
+
+                            <!-- Resume -->
+
+                            <td class="resume-cell">
+
+                                {% if application.resume %}
+
+                                    <a href="{% url 'download_resume' application.id %}"
+                                       class="btn btn-success btn-sm">
+                                        Download Resume
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        Not Uploaded
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Cover Letter -->
+
+                            <td>
+
+                                {% if application.cover_letter %}
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-primary btn-sm"
+                                        data-bs-toggle="popover"
+                                        data-bs-trigger="focus"
+                                        title="Cover Letter"
+                                        data-bs-content="{{ application.cover_letter|escape }}">
+
+                                        View
+
+                                    </button>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        Not Provided
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Current Status -->
+
+                            <td>
+
+                                {% if application.status == 'pending' %}
+
+                                    <span class="status-badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+
+                                {% elif application.status == 'reviewed' %}
+
+                                    <span class="status-badge bg-info text-dark">
+                                        Reviewed
+                                    </span>
+
+                                {% elif application.status == 'shortlisted' %}
+
+                                    <span class="status-badge bg-success text-white">
+                                        Shortlisted
+                                    </span>
+
+                                {% elif application.status == 'rejected' %}
+
+                                    <span class="status-badge bg-danger text-white">
+                                        Rejected
+                                    </span>
+
+                                {% elif application.status == 'selected' %}
+
+                                    <span class="status-badge bg-primary text-white">
+                                        Selected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge bg-secondary text-white">
+                                        {{ application.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Update Status -->
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{% url 'update_application_status' application.id %}">
+
+                                    {% csrf_token %}
+
+                                    <select name="status"
+                                            class="form-select form-select-sm mb-2">
+
+                                        <option value="pending"
+                                            {% if application.status == 'pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="reviewed"
+                                            {% if application.status == 'reviewed' %}selected{% endif %}>
+                                            Reviewed
+                                        </option>
+
+                                        <option value="shortlisted"
+                                            {% if application.status == 'shortlisted' %}selected{% endif %}>
+                                            Shortlisted
+                                        </option>
+
+                                        <option value="rejected"
+                                            {% if application.status == 'rejected' %}selected{% endif %}>
+                                            Rejected
+                                        </option>
+
+                                        <option value="selected"
+                                            {% if application.status == 'selected' %}selected{% endif %}>
+                                            Selected
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-primary btn-sm w-100">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+
+                            <!-- Applied Date -->
+
+                            <td>
+                                {{ application.applied_at|date:"d M Y" }}
+                            </td>
+
+                        </tr>
+
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                <div class="empty-state">
+
+                                    <h5>No Applicants Found</h5>
+
+                                    <p class="mb-3">
+                                        Try changing your search keywords or status filter.
+                                    </p>
+
+                                    <a href="{% url 'employer_applicants' %}"
+                                       class="btn btn-primary btn-sm">
+                                        Clear Filters
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap Cover Letter Popovers -->
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const popoverElements = document.querySelectorAll(
+            '[data-bs-toggle="popover"]'
+        );
+
+        popoverElements.forEach(function (element) {
+
+            new bootstrap.Popover(element);
+
+        });
+
+    });
+</script>
+
+{% endblock %}

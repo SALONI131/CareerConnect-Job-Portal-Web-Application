@@ -1,0 +1,37 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-5 text-center">
+
+        <h2 class="text-warning mb-3">
+            Already Applied!
+        </h2>
+
+        <h5>{{ job.title }}</h5>
+
+        <p class="text-muted mt-3">
+            You have already submitted an application for this job.
+            You cannot apply for the same job again.
+        </p>
+
+        <div class="mt-4">
+
+            <a href="{% url 'my_applications' %}" class="btn btn-primary">
+                View My Applications
+            </a>
+
+            <a href="/" class="btn btn-secondary">
+                Browse More Jobs
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

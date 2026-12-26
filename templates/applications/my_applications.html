@@ -1,0 +1,93 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">My Applications</h2>
+            <p class="text-muted">Track all your submitted job applications.</p>
+        </div>
+
+        <a href="/" class="btn btn-primary">
+            Browse Jobs
+        </a>
+    </div>
+
+    {% if applications %}
+
+        <div class="row">
+
+            {% for application in applications %}
+
+                <div class="col-md-6 col-lg-4 mb-4">
+
+                    <div class="card shadow-sm h-100 border-0">
+
+                        <div class="card-body">
+
+                            <h5 class="fw-bold">
+                                {{ application.job.title }}
+                            </h5>
+
+                            <p class="text-muted mb-2">
+                                {{ application.job.company.company_name }}
+                            </p>
+
+                            <hr>
+
+                            <p>
+                                <strong>Application Status:</strong>
+                                {% if application.status == 'selected' %}
+                                    <span class="badge bg-success">Selected</span>
+                                {% elif application.status == 'shortlisted' %}
+                                    <span class="badge bg-info">Shortlisted</span>
+                                {% elif application.status == 'rejected' %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% elif application.status == 'reviewed' %}
+                                    <span class="badge bg-primary">Reviewed</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% endif %}
+                            </p>
+
+                            <p class="text-muted mb-0">
+                                <strong>Applied on:</strong>
+                                {{ application.applied_at|date:"d M Y" }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card shadow-sm border-0 text-center p-5">
+
+            <h4>No Applications Yet</h4>
+
+            <p class="text-muted">
+                You haven't applied for any jobs yet.
+            </p>
+
+            <div>
+                <a href="/" class="btn btn-primary">
+                    Explore Jobs
+                </a>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

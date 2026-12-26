@@ -1,0 +1,135 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="mb-3">Employer Dashboard</h2>
+
+    {% if company %}
+
+    <h5 class="text-muted mb-4">
+        Welcome, {{ company.company_name }}
+    </h5>
+
+    <div class="row mb-4">
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm p-4">
+                <h6>Total Jobs Posted</h6>
+                <h2>{{ total_jobs }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm p-4">
+                <h6>Total Applications</h6>
+                <h2>{{ total_applications }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h4>My Posted Jobs</h4>
+
+        <div>
+            <a href="{% url 'employer_applicants' %}"
+               class="btn btn-success me-2">
+                Manage Applicants
+            </a>
+
+            <a href="{% url 'home' %}" class="btn btn-primary">
+                Back to Home
+            </a>
+        </div>
+
+    </div>
+
+    {% if jobs %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Job Title</th>
+                    <th>Location</th>
+                    <th>Job Type</th>
+                    <th>Salary</th>
+                    <th>Posted Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for job in jobs %}
+
+                <tr>
+                    <td>{{ job.title }}</td>
+                    <td>{{ job.location }}</td>
+                    <td>{{ job.get_job_type_display }}</td>
+                    <td>
+                        {% if job.salary %}
+                            ₹{{ job.salary }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </td>
+                    <td>{{ job.created_at|date:"d M Y" }}</td>
+
+                    <td>
+
+                        <a href="{% url 'edit_job' job.id %}"
+                           class="btn btn-sm btn-warning mb-1">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_job' job.id %}"
+                              style="display: inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this job?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger mb-1">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No jobs posted yet. You can post your first job soon.
+    </div>
+
+    {% endif %}
+
+    {% else %}
+
+    <div class="alert alert-warning">
+        Company profile not found.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

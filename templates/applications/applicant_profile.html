@@ -1,0 +1,577 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .applicant-page {
+        background: #f5f6fb;
+        min-height: 85vh;
+        padding: 45px 0;
+    }
+
+    .applicant-header {
+        background: linear-gradient(120deg, #172747, #384f91, #6656bd);
+        color: white;
+        padding: 32px;
+        border-radius: 18px;
+        margin-bottom: 28px;
+    }
+
+    .applicant-header h2 {
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .applicant-header p {
+        color: #dce3f8;
+        margin-bottom: 0;
+    }
+
+    .back-button {
+        color: #6255bc;
+        text-decoration: none;
+        font-weight: 650;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .back-button:hover {
+        color: #263d78;
+    }
+
+    .profile-card {
+        background: white;
+        border: 1px solid #e9ecf4;
+        border-radius: 17px;
+        padding: 28px;
+        margin-bottom: 25px;
+        box-shadow: 0 6px 20px rgba(30, 45, 80, .04);
+    }
+
+    .card-heading {
+        color: #172747;
+        font-size: 19px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .candidate-photo {
+        width: 125px;
+        height: 125px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #e9e7ff;
+    }
+
+    .photo-placeholder {
+        width: 125px;
+        height: 125px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0efff;
+        color: #6255bc;
+        border-radius: 50%;
+        font-size: 48px;
+        border: 4px solid #e9e7ff;
+    }
+
+    .candidate-name {
+        font-size: 24px;
+        font-weight: 800;
+        color: #172747;
+        margin-top: 15px;
+    }
+
+    .candidate-username {
+        color: #78839a;
+        font-size: 14px;
+    }
+
+    .info-item {
+        background: #f8f9fd;
+        padding: 17px;
+        border-radius: 11px;
+        height: 100%;
+        border: 1px solid #edf0f5;
+    }
+
+    .info-label {
+        color: #78839a;
+        font-size: 12px;
+        font-weight: 750;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        margin-bottom: 8px;
+    }
+
+    .info-value {
+        color: #26344f;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .resume-section {
+        background: #f5f4ff;
+        padding: 22px;
+        border-radius: 12px;
+        border: 1px solid #e7e4ff;
+    }
+
+    .cover-letter {
+        background: #f8f9fd;
+        border: 1px solid #e9ecf4;
+        border-radius: 11px;
+        padding: 20px;
+        color: #46516a;
+        line-height: 1.8;
+    }
+
+    .action-button {
+        border-radius: 9px;
+        padding: 11px 20px;
+        font-weight: 650;
+    }
+
+    .section-subtitle {
+        color: #78839a;
+        font-size: 13px;
+        margin-top: -15px;
+        margin-bottom: 22px;
+    }
+
+    @media(max-width: 576px) {
+        .applicant-page {
+            padding: 25px 0;
+        }
+
+        .applicant-header,
+        .profile-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="applicant-page">
+
+    <div class="container">
+
+        <!-- Back Navigation -->
+
+        <a href="{% url 'employer_applicants' %}" class="back-button">
+            ← Back to Applicants
+        </a>
+
+
+        <!-- Page Header -->
+
+        <div class="applicant-header">
+
+            <h2>Applicant Profile</h2>
+
+            <p>
+                Review candidate information, qualifications and job application details.
+            </p>
+
+        </div>
+
+
+        <!-- Candidate Information -->
+
+        <div class="profile-card">
+
+            <h4 class="card-heading">
+                Candidate Information
+            </h4>
+
+            <div class="row align-items-center mb-4">
+
+                <div class="col-md-3 text-center">
+
+                    {% if candidate_profile and candidate_profile.profile_photo %}
+
+                        <img src="{{ candidate_profile.profile_photo.url }}"
+                             alt="Candidate Profile Photo"
+                             class="candidate-photo">
+
+                    {% else %}
+
+                        <div class="photo-placeholder mx-auto">
+                            👤
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-9 text-center text-md-start">
+
+                    <h3 class="candidate-name">
+
+                        {% if candidate_profile.full_name %}
+                            {{ candidate_profile.full_name }}
+                        {% else %}
+                            {{ application.candidate.username }}
+                        {% endif %}
+
+                    </h3>
+
+                    <p class="candidate-username">
+                        @{{ application.candidate.username }}
+                    </p>
+
+                    <p class="text-muted mb-0">
+                        {{ application.candidate.email }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr class="mb-4">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Full Name
+                        </div>
+
+                        <p class="info-value">
+                            {{ candidate_profile.full_name|default:"Not provided" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Email Address
+                        </div>
+
+                        <p class="info-value">
+                            {{ application.candidate.email|default:"Not provided" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Phone Number
+                        </div>
+
+                        <p class="info-value">
+                            {{ candidate_profile.phone|default:"Not provided" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Address
+                        </div>
+
+                        <p class="info-value">
+                            {{ candidate_profile.address|default:"Not provided"|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Education
+                        </div>
+
+                        <p class="info-value">
+                            {{ candidate_profile.education|default:"Not provided" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Experience
+                        </div>
+
+                        <p class="info-value">
+                            {{ candidate_profile.experience|default:"Not provided" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Skills
+                        </div>
+
+                        <p class="info-value">
+                            {{ candidate_profile.skills|default:"Not provided"|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Application Information -->
+
+        <div class="profile-card">
+
+            <h4 class="card-heading">
+                Application Information
+            </h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Job Title
+                        </div>
+
+                        <p class="info-value">
+                            {{ application.job.title }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Company
+                        </div>
+
+                        <p class="info-value">
+                            {{ application.job.company.company_name }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Applied Date
+                        </div>
+
+                        <p class="info-value">
+                            {{ application.applied_at|date:"d M Y, h:i A" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Application Status
+                        </div>
+
+                        <p class="mb-0">
+
+                            {% if application.status == 'pending' %}
+
+                                <span class="status-badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% elif application.status == 'reviewed' %}
+
+                                <span class="status-badge bg-info text-dark">
+                                    Reviewed
+                                </span>
+
+                            {% elif application.status == 'shortlisted' %}
+
+                                <span class="status-badge bg-success text-white">
+                                    Shortlisted
+                                </span>
+
+                            {% elif application.status == 'rejected' %}
+
+                                <span class="status-badge bg-danger text-white">
+                                    Rejected
+                                </span>
+
+                            {% elif application.status == 'selected' %}
+
+                                <span class="status-badge bg-dark text-white">
+                                    Selected
+                                </span>
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Resume Information -->
+
+        <div class="profile-card">
+
+            <h4 class="card-heading">
+                Resume & Cover Letter
+            </h4>
+
+            <div class="resume-section mb-4">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <div>
+
+                        <h6 class="fw-bold mb-1">
+                            📄 Candidate Resume
+                        </h6>
+
+                        <p class="text-muted small mb-0">
+                            Uploaded resume submitted with this application.
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        {% if application.resume %}
+
+                            <a href="{{ application.resume.url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-primary action-button mb-2">
+
+                                View Resume
+
+                            </a>
+
+                            <a href="{% url 'download_resume' application.id %}"
+                               class="btn btn-success action-button mb-2">
+
+                                Download Resume
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="text-muted">
+                                Resume not uploaded.
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Cover Letter -->
+
+            <h6 class="fw-bold mb-3">
+                Cover Letter
+            </h6>
+
+            <div class="cover-letter">
+
+                {% if application.cover_letter %}
+
+                    {{ application.cover_letter|linebreaks }}
+
+                {% else %}
+
+                    <span class="text-muted">
+                        No cover letter provided.
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Back Button -->
+
+        <div class="text-end">
+
+            <a href="{% url 'employer_applicants' %}"
+               class="btn btn-secondary action-button">
+
+                ← Back to Applicants
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

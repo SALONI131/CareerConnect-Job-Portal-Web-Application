@@ -1,0 +1,205 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .profile-page {
+        background: #f5f6fb;
+        min-height: 85vh;
+        padding: 45px 0;
+    }
+
+    .profile-header {
+        background: linear-gradient(120deg, #172747, #384f91, #6656bd);
+        color: white;
+        padding: 35px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+    }
+
+    .profile-header h2 {
+        font-weight: 800;
+    }
+
+    .profile-header p {
+        color: #dce3f8;
+        margin-bottom: 0;
+    }
+
+    .profile-card {
+        background: white;
+        border: 1px solid #e9ecf4;
+        border-radius: 17px;
+        padding: 32px;
+        box-shadow: 0 8px 25px rgba(30, 45, 80, .05);
+    }
+
+    .profile-card h4 {
+        color: #172747;
+        font-weight: 750;
+        margin-bottom: 25px;
+    }
+
+    .profile-card label {
+        color: #34415c;
+        font-weight: 650;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .profile-card .form-control {
+        border: 1px solid #dfe3ed;
+        border-radius: 9px;
+        padding: 11px 13px;
+        font-size: 14px;
+    }
+
+    .profile-card .form-control:focus {
+        border-color: #6656bd;
+        box-shadow: 0 0 0 .2rem rgba(102, 86, 189, .12);
+    }
+
+    .profile-photo {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #e9e7ff;
+    }
+
+    .save-button {
+        background: #263d78;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 9px;
+        font-weight: 700;
+    }
+
+    .save-button:hover {
+        background: #6656bd;
+        color: white;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #6255bc;
+        text-decoration: none;
+        font-weight: 650;
+        margin-bottom: 20px;
+    }
+
+    .back-link:hover {
+        color: #263d78;
+    }
+
+    @media(max-width: 576px) {
+        .profile-header,
+        .profile-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="profile-page">
+
+    <div class="container">
+
+        <a href="{% url 'candidate_dashboard' %}" class="back-link">
+            ← Back to Candidate Dashboard
+        </a>
+
+        <div class="profile-header">
+
+            <h2>My Candidate Profile</h2>
+
+            <p>
+                Complete your profile to help employers understand
+                your qualifications, skills and experience.
+            </p>
+
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="profile-card">
+
+                    <h4>Personal and Professional Information</h4>
+
+                    <div class="text-center mb-4">
+
+                        {% if profile.profile_photo %}
+                            <img src="{{ profile.profile_photo.url }}"
+                                 alt="Profile Photo"
+                                 class="profile-photo">
+                        {% else %}
+                            <div class="profile-photo d-inline-flex justify-content-center align-items-center bg-light">
+                                <span class="text-muted fs-1">👤</span>
+                            </div>
+                        {% endif %}
+
+                        <p class="text-muted small mt-2">
+                            Your profile photo
+                        </p>
+
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        {% for field in form %}
+
+                            <div class="mb-4">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="text-danger d-block mt-1">
+                                        {{ error }}
+                                    </small>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+
+                            <button type="submit" class="save-button">
+                                Save Profile
+                            </button>
+
+                            <a href="{% url 'candidate_dashboard' %}"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow border-0 p-4">
+
+                <h3>Apply for {{ job.title }}</h3>
+
+                <p>Company: {{ job.company.company_name }}</p>
+
+                <hr>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Upload Resume (PDF)</label>
+                        <input type="file" name="resume" class="form-control" accept=".pdf" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Cover Letter</label>
+                        <textarea name="cover_letter" class="form-control" rows="5"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Submit Application
+                    </button>
+
+                    <a href="{% url 'job_detail' job.id %}" class="btn btn-secondary">
+                        Back to Job Details
+                    </a>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

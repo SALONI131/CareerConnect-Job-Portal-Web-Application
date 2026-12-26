@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">My Applications</h2>
+
+    {% if applications %}
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Resume</th>
+                        <th>Status</th>
+                        <th>Applied Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for application in applications %}
+
+                    <tr>
+                        <td>{{ application.job.title }}</td>
+
+                        <td>{{ application.job.company.company_name }}</td>
+
+                        <td>{{ application.job.location }}</td>
+
+                        <td>
+                            <a href="{{ application.resume.url }}" target="_blank">
+                                View Resume
+                            </a>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                {{ application.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ application.applied_at|date:"d M Y" }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-info text-center">
+            You have not applied for any jobs yet.
+        </div>
+
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-primary">Browse Jobs</a>
+    </div>
+
+</div>
+
+{% endblock %}

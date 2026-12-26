@@ -1,0 +1,247 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .company-page {
+        background: #f5f6fb;
+        min-height: 85vh;
+        padding: 55px 15px;
+    }
+
+    .company-header {
+        background: linear-gradient(120deg, #172747, #384f91, #6656bd);
+        color: white;
+        padding: 35px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+    }
+
+    .company-header h2 {
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .company-header p {
+        color: #dce3f8;
+        margin-bottom: 0;
+    }
+
+    .company-card {
+        background: white;
+        border-radius: 17px;
+        padding: 35px;
+        box-shadow: 0 8px 30px rgba(30, 45, 80, .06);
+        border: 1px solid #e9ecf4;
+    }
+
+    .company-card h4 {
+        color: #172747;
+        font-weight: 750;
+        margin-bottom: 25px;
+    }
+
+    .company-card label {
+        font-weight: 650;
+        color: #34415c;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .company-card .form-control {
+        border: 1px solid #dfe3ed;
+        border-radius: 9px;
+        padding: 11px 13px;
+        font-size: 14px;
+    }
+
+    .company-card .form-control:focus {
+        border-color: #6656bd;
+        box-shadow: 0 0 0 .2rem rgba(102, 86, 189, .12);
+    }
+
+    .save-button {
+        background: #263d78;
+        color: white;
+        border: none;
+        padding: 12px 26px;
+        border-radius: 9px;
+        font-weight: 700;
+    }
+
+    .save-button:hover {
+        background: #6656bd;
+        color: white;
+    }
+
+    .back-button {
+        display: inline-block;
+        color: #6255bc;
+        text-decoration: none;
+        font-weight: 650;
+        margin-bottom: 22px;
+    }
+
+    .back-button:hover {
+        color: #263d78;
+    }
+
+    .company-info {
+        background: #f5f4ff;
+        border: 1px solid #e7e4ff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .company-info p {
+        margin-bottom: 8px;
+        color: #46516a;
+        font-size: 14px;
+    }
+
+    .company-info strong {
+        color: #263d78;
+    }
+
+    @media(max-width: 576px) {
+        .company-page {
+            padding: 30px 10px;
+        }
+
+        .company-header,
+        .company-card {
+            padding: 23px;
+        }
+    }
+</style>
+
+<div class="company-page">
+
+    <div class="container">
+
+        <a href="{% url 'employer_dashboard' %}" class="back-button">
+            ← Back to Employer Dashboard
+        </a>
+
+        <div class="company-header">
+
+            <h2>Company Profile</h2>
+
+            <p>
+                Manage your company information and build trust with
+                candidates looking for opportunities.
+            </p>
+
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="company-card">
+
+                    {% if company %}
+                        <h4>✏️ Edit Company Information</h4>
+
+                        <div class="company-info">
+
+                            <p>
+                                <strong>Company:</strong>
+                                {{ company.company_name }}
+                            </p>
+
+                            <p>
+                                <strong>Location:</strong>
+                                {{ company.location }}
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Website:</strong>
+                                {% if company.website %}
+                                    <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">
+                                        {{ company.website }}
+                                    </a>
+                                {% else %}
+                                    Not added
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                    {% else %}
+                        <h4>🏢 Create Company Profile</h4>
+
+                        <p class="text-muted mb-4">
+                            Enter your company details to get started
+                            with posting job opportunities.
+                        </p>
+                    {% endif %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        {% for field in form %}
+
+                            <div class="mb-4">
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="text-muted d-block mt-1">
+                                        {{ field.help_text }}
+                                    </small>
+                                {% endif %}
+
+                                {% for error in field.errors %}
+                                    <small class="text-danger d-block mt-1">
+                                        {{ error }}
+                                    </small>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+
+                            <button type="submit" class="save-button">
+                                {% if company %}
+                                    Update Company Profile
+                                {% else %}
+                                    Save Company Profile
+                                {% endif %}
+                            </button>
+
+                            <a href="{% url 'employer_dashboard' %}"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,383 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .candidate-page {
+        background: #f5f6fb;
+        min-height: 85vh;
+        padding: 45px 0;
+    }
+
+    .candidate-header {
+        background: linear-gradient(120deg, #172747, #384f91, #6656bd);
+        color: white;
+        padding: 35px;
+        border-radius: 18px;
+        margin-bottom: 35px;
+    }
+
+    .candidate-header h2 {
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .candidate-header p {
+        color: #dce3f8;
+        margin-bottom: 0;
+    }
+
+    .browse-button {
+        background: white;
+        color: #263d78;
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 9px;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .browse-button:hover {
+        background: #e8ecff;
+        color: #263d78;
+    }
+
+    .section-heading {
+        color: #172747;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e9ecf4;
+        border-radius: 15px;
+        padding: 23px;
+        height: 100%;
+        box-shadow: 0 6px 20px rgba(30, 45, 80, .04);
+        transition: .25s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 25px rgba(30, 45, 80, .08);
+    }
+
+    .stat-card h6 {
+        color: #78839a;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .stat-card h3 {
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 0;
+    }
+
+    .stat-total h3 { color: #263d78; }
+    .stat-pending h3 { color: #d59b18; }
+    .stat-reviewed h3 { color: #1596b5; }
+    .stat-shortlisted h3 { color: #198754; }
+    .stat-rejected h3 { color: #dc3545; }
+    .stat-selected h3 { color: #263d78; }
+
+    .applications-section {
+        background: white;
+        border: 1px solid #e9ecf4;
+        border-radius: 17px;
+        padding: 28px;
+        box-shadow: 0 6px 20px rgba(30, 45, 80, .04);
+    }
+
+    .applications-table th {
+        background: #263d78;
+        color: white;
+        font-size: 13px;
+        white-space: nowrap;
+        padding: 14px;
+    }
+
+    .applications-table td {
+        color: #46516a;
+        font-size: 14px;
+        vertical-align: middle;
+        padding: 14px;
+    }
+
+    .applications-table tbody tr:hover {
+        background: #f8f8ff;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+
+    @media(max-width: 767px) {
+        .candidate-page {
+            padding: 25px 0;
+        }
+
+        .candidate-header,
+        .applications-section {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="candidate-page">
+
+    <div class="container">
+
+        <!-- Dashboard Header -->
+
+        <div class="candidate-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <h2>Candidate Dashboard</h2>
+
+                    <p>
+                        Welcome, {{ request.user.username }}!
+                    </p>
+
+                    <p class="mt-2">
+                        Track your applications and stay updated on your career opportunities.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'home' %}" class="browse-button">
+                    Browse Jobs →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Application Statistics -->
+
+        <h4 class="section-heading">
+            Application Overview
+        </h4>
+
+        <div class="row g-3 mb-5">
+
+            <div class="col-6 col-lg-2">
+
+                <div class="stat-card stat-total">
+                    <h6>Total Applications</h6>
+                    <h3>{{ total_applications }}</h3>
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-2">
+
+                <div class="stat-card stat-pending">
+                    <h6>Pending</h6>
+                    <h3>{{ pending_applications }}</h3>
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-2">
+
+                <div class="stat-card stat-reviewed">
+                    <h6>Reviewed</h6>
+                    <h3>{{ reviewed_applications }}</h3>
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-2">
+
+                <div class="stat-card stat-shortlisted">
+                    <h6>Shortlisted</h6>
+                    <h3>{{ shortlisted_applications }}</h3>
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-2">
+
+                <div class="stat-card stat-rejected">
+                    <h6>Rejected</h6>
+                    <h3>{{ rejected_applications }}</h3>
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-2">
+
+                <div class="stat-card stat-selected">
+                    <h6>Selected</h6>
+                    <h3>{{ selected_applications }}</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- My Applications -->
+
+        <div class="applications-section">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+                <h4 class="section-heading mb-0">
+                    My Job Applications
+                </h4>
+
+                <span class="text-muted small">
+                    {{ total_applications }} application(s)
+                </span>
+
+            </div>
+
+            {% if applications %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover applications-table align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company</th>
+                            <th>Location</th>
+                            <th>Job Type</th>
+                            <th>Applied Date</th>
+                            <th>Application Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ application.job.title }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ application.job.company.company_name }}
+                            </td>
+
+                            <td>
+                                {{ application.job.location }}
+                            </td>
+
+                            <td>
+                                {{ application.job.get_job_type_display }}
+                            </td>
+
+                            <td>
+                                {{ application.applied_at|date:"d M Y" }}
+                            </td>
+
+                            <td>
+
+                                {% if application.status == 'pending' %}
+
+                                    <span class="status-badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+
+                                {% elif application.status == 'reviewed' %}
+
+                                    <span class="status-badge bg-info text-dark">
+                                        Reviewed
+                                    </span>
+
+                                {% elif application.status == 'shortlisted' %}
+
+                                    <span class="status-badge bg-success text-white">
+                                        Shortlisted
+                                    </span>
+
+                                {% elif application.status == 'rejected' %}
+
+                                    <span class="status-badge bg-danger text-white">
+                                        Rejected
+                                    </span>
+
+                                {% elif application.status == 'selected' %}
+
+                                    <span class="status-badge bg-dark text-white">
+                                        Selected
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📋
+                </div>
+
+                <h5 class="fw-bold">
+                    No Applications Yet
+                </h5>
+
+                <p class="text-muted">
+                    You haven't applied for any jobs yet.
+                    Explore available opportunities and submit your first application.
+                </p>
+
+                <a href="{% url 'home' %}" class="btn btn-primary mt-2">
+                    Explore Jobs →
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
