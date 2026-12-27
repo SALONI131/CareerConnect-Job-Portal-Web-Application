@@ -1,566 +1,223 @@
 
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Job Portal | Find Your Dream Career</title>
+    <title>{% block title %}CareerConnect{% endblock %}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     <style>
-        :root {
-            --primary: #263d78;
-            --primary-dark: #172747;
-            --purple: #6656bd;
-            --purple-light: #f0efff;
-            --background: #f5f6fb;
-            --text-dark: #172747;
-            --text-muted: #78839a;
-            --border: #e9ecf4;
-            --success: #198754;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: var(--background);
-            color: var(--text-dark);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
+            background: #f8fafc;
+            font-family: 'Segoe UI', sans-serif;
+            color: #26334d;
         }
 
-        /* Navigation */
-
-        .site-navbar {
-            background: linear-gradient(
-                110deg,
-                #142442,
-                #263d78,
-                #51469d,
-                #6656bd
-            );
-            background-size: 250% 250%;
-            animation: gradientFlow 12s ease infinite;
-            padding: 13px 0;
-            box-shadow: 0 5px 25px rgba(23, 39, 71, .16);
-            position: relative;
-            z-index: 1000;
-        }
-
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            color: white !important;
-            font-size: 23px;
-            font-weight: 800;
-            letter-spacing: -.5px;
-            transition: .25s ease;
-        }
-
-        .navbar-brand:hover {
-            transform: translateY(-2px);
-        }
-
-        .brand-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 37px;
-            height: 37px;
-            background: rgba(255,255,255,.16);
-            border: 1px solid rgba(255,255,255,.2);
-            border-radius: 11px;
-        }
-
-        .navbar-nav {
-            align-items: center;
-            gap: 7px;
-        }
-
-        .navbar-nav .btn {
-            font-size: 12px;
-            font-weight: 700;
-            border-radius: 9px;
-            padding: 9px 14px;
-            transition: all .25s ease;
-        }
-
-        .navbar-nav .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 14px rgba(0,0,0,.13);
-        }
-
-        .navbar-nav .btn-info {
-            background: #12bde2;
-            border-color: #12bde2;
-            color: #142442;
-        }
-
-        .navbar-nav .btn-info:hover {
-            background: #52d2ef;
-            border-color: #52d2ef;
-            color: #142442;
-        }
-
-        .welcome-text {
-            color: #e3e9ff;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .navbar-toggler {
-            border: 1px solid rgba(255,255,255,.4);
-        }
-
-        .navbar-toggler:focus {
-            box-shadow: 0 0 0 .2rem rgba(255,255,255,.2);
-        }
-
-        /* Main Content */
-
-        .site-main {
+        main {
             flex: 1;
-            animation: pageEntrance .45s ease both;
+            animation: fadeIn 0.5s ease-in-out;
         }
 
-        /* Buttons */
-
-        .btn {
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-
-        .btn:not(.navbar-toggler):hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 14px rgba(30,45,80,.12);
-        }
-
-        /* Forms */
-
-        .form-control,
-        .form-select {
-            border-radius: 9px;
-            border-color: #dfe3ed;
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            border-color: var(--purple);
-            box-shadow: 0 0 0 .2rem rgba(102,86,189,.12);
-        }
-
-        /* Cards */
-
-        .card {
-            border-radius: 14px;
-        }
-
-        /* Messages */
-
-        .site-messages {
-            padding-top: 20px;
-        }
-
-        .site-messages .alert {
-            border: none;
-            border-radius: 11px;
-            box-shadow: 0 5px 18px rgba(30,45,80,.05);
-            font-size: 14px;
-        }
-
-        /* Footer */
-
-        .site-footer {
-            background: linear-gradient(110deg, #142442, #263d78, #51469d);
-            color: white;
-            padding: 27px 15px;
-            margin-top: 45px;
-        }
-
-        .site-footer h5 {
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .site-footer p {
-            color: #dce3f8;
-            font-size: 13px;
-            margin-bottom: 5px;
-        }
-
-        .footer-divider {
-            border-color: rgba(255,255,255,.17);
-            margin: 18px 0;
-        }
-
-        .footer-copy {
-            color: #bec9e8;
-            font-size: 11px;
-        }
-
-        /* Animations */
-
-        @keyframes gradientFlow {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        @keyframes pageEntrance {
+        @keyframes fadeIn {
             from {
                 opacity: 0;
                 transform: translateY(10px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        /* Mobile Responsive */
-
-        @media(max-width: 991px) {
-
-            .navbar-nav {
-                align-items: stretch;
-                padding-top: 17px;
-                gap: 9px;
-            }
-
-            .navbar-nav .btn {
-                width: 100%;
-                text-align: center;
-            }
-
-            .navbar-nav form {
-                width: 100%;
-            }
-
-            .navbar-nav form button {
-                width: 100%;
-            }
-
-            .welcome-text {
-                text-align: center;
-                padding: 8px;
-            }
-
+        .navbar {
+            background: linear-gradient(120deg, #172554, #2563eb);
+            padding: 13px 0;
         }
 
-        @media(max-width: 576px) {
-
-            .navbar-brand {
-                font-size: 20px;
-            }
-
-            .site-footer {
-                padding: 23px 12px;
-            }
-
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: white !important;
+            letter-spacing: 0.3px;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-            }
+        .navbar-brand span {
+            color: #93c5fd;
         }
 
+        .navbar .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin-left: 12px;
+            transition: 0.3s;
+        }
+
+        .navbar .nav-link:hover {
+            color: #bfdbfe !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .welcome-text {
+            color: white;
+            margin-right: 12px;
+            font-weight: 500;
+        }
+
+        .nav-btn {
+            border: 1px solid white;
+            border-radius: 7px;
+            padding: 7px 16px !important;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            color: #1d4ed8 !important;
+        }
+
+        .site-footer {
+            background: #172554;
+            color: #dbeafe;
+            padding: 22px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .site-footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
     </style>
 
+    {% block extra_css %}{% endblock %}
 </head>
 
 <body>
 
-
-    <!-- NAVIGATION BAR -->
-
-    <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
-
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
         <div class="container">
 
-            <a class="navbar-brand" href="{% url 'home' %}">
-
-                <span class="brand-icon">💼</span>
-
-                Job Portal
-
+            <a class="navbar-brand" href="/">
+                Career<span>Connect</span>
             </a>
 
-
-            <button class="navbar-toggler"
-                    type="button"
+            <button class="navbar-toggler" type="button"
                     data-bs-toggle="collapse"
-                    data-bs-target="#navbarContent"
-                    aria-controls="navbarContent"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
                     aria-expanded="false"
                     aria-label="Toggle navigation">
-
                 <span class="navbar-toggler-icon"></span>
-
             </button>
 
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
 
-            <div class="collapse navbar-collapse" id="navbarContent">
-
-                <div class="navbar-nav ms-auto">
-
-
-                    <a href="{% url 'home' %}"
-                       class="btn btn-outline-light">
-
-                        Home
-
-                    </a>
-
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
 
                     {% if user.is_authenticated %}
 
+                        <li class="nav-item">
+                            {% if user.role == 'employer' %}
+                                <a class="nav-link" href="{% url 'employer_dashboard' %}">
+                                    Dashboard
+                                </a>
+                            {% else %}
+                                <a class="nav-link" href="{% url 'candidate_dashboard' %}">
+                                    Dashboard
+                                </a>
+                            {% endif %}
+                        </li>
 
-                        <span class="welcome-text mx-lg-2">
+                        <li class="nav-item">
+                            <span class="welcome-text">
+                                Welcome, {{ user.username }}
+                            </span>
+                        </li>
 
-                            Welcome, {{ user.username }}
-
-                        </span>
-
-
-                        {% if user.role == 'employer' %}
-
-
-                            <!-- EMPLOYER MENU -->
-
-                            <a href="{% url 'employer_dashboard' %}"
-                               class="btn btn-info">
-
-                                Dashboard
-
-                            </a>
-
-
-                            <a href="{% url 'company_profile' %}"
-                               class="btn btn-outline-light">
-
-                                Company Profile
-
-                            </a>
-
-
-                            <a href="{% url 'post_job' %}"
-                               class="btn btn-outline-light">
-
-                                Post a Job
-
-                            </a>
-
-
-                            <a href="{% url 'employer_applicants' %}"
-                               class="btn btn-outline-light">
-
-                                Manage Applicants
-
-                            </a>
-
-
-                        {% else %}
-
-
-                            <!-- CANDIDATE MENU -->
-
-                            <a href="{% url 'candidate_dashboard' %}"
-                               class="btn btn-info">
-
-                                Dashboard
-
-                            </a>
-
-
-                            <a href="{% url 'my_applications' %}"
-                               class="btn btn-outline-light">
-
-                                My Applications
-
-                            </a>
-
-
-                            <a href="{% url 'candidate_profile' %}"
-                               class="btn btn-outline-light">
-
-                                My Profile
-
-                            </a>
-
-
-                            <a href="{% url 'home' %}#featured-jobs"
-                               class="btn btn-outline-light">
-
-                                Browse Jobs
-
-                            </a>
-
-
-                        {% endif %}
-
-
-                        <!-- LOGOUT -->
-
-                        <form method="POST"
-                              action="{% url 'logout' %}"
-                              class="m-0">
-
-                            {% csrf_token %}
-
-                            <button type="submit"
-                                    class="btn btn-danger">
-
-                                Logout
-
-                            </button>
-
-                        </form>
-
+                        <li class="nav-item">
+                            <form method="POST" action="{% url 'logout' %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-light btn-sm px-3">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
 
                     {% else %}
 
+                        <li class="nav-item">
+                            <a class="nav-link" href="/accounts/login/">
+                                Login
+                            </a>
+                        </li>
 
-                        <!-- GUEST MENU -->
-
-                        <a href="{% url 'login' %}"
-                           class="btn btn-outline-light">
-
-                            Login
-
-                        </a>
-
-
-                        <a href="{% url 'register' %}"
-                           class="btn btn-primary">
-
-                            Candidate Register
-
-                        </a>
-
-
-                        <a href="{% url 'register_employer' %}"
-                           class="btn btn-warning">
-
-                            Employer Register
-
-                        </a>
-
+                        <li class="nav-item">
+                            <a class="nav-link nav-btn" href="/accounts/register/">
+                                Register
+                            </a>
+                        </li>
 
                     {% endif %}
 
-
-                </div>
-
+                </ul>
             </div>
-
         </div>
-
     </nav>
 
+    <main>
+        <div class="container mt-3">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                         role="alert">
+                        {{ message }}
 
-
-    <!-- DJANGO MESSAGES -->
-
-    <div class="container site-messages">
-
-        {% if messages %}
-
-            {% for message in messages %}
-
-                <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == 'warning' %}warning{% elif message.tags == 'success' %}success{% else %}info{% endif %} alert-dismissible fade show"
-                     role="alert">
-
-                    {{ message }}
-
-
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="alert"
-                            aria-label="Close">
-
-                    </button>
-
-                </div>
-
-            {% endfor %}
-
-        {% endif %}
-
-    </div>
-
-
-
-    <!-- PAGE CONTENT -->
-
-    <main class="site-main">
-
-        {% block content %}
-
-        {% endblock %}
-
-    </main>
-
-
-
-    <!-- FOOTER -->
-
-    <footer class="site-footer text-center">
-
-        <div class="container">
-
-            <h5>💼 Job Portal</h5>
-
-            <p>
-                Discover opportunities. Build your future.
-            </p>
-
-            <hr class="footer-divider">
-
-            <div class="footer-copy">
-
-                © 2026 Job Portal. All rights reserved.
-
-            </div>
-
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Close">
+                        </button>
+                    </div>
+                {% endfor %}
+            {% endif %}
         </div>
 
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 CareerConnect. All Rights Reserved.</p>
+            <p class="mt-1">Connecting Talent with Opportunities.</p>
+        </div>
     </footer>
-
-
-
-    <!-- BOOTSTRAP JAVASCRIPT -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    {% block extra_js %}{% endblock %}
 
 </body>
-
 </html>

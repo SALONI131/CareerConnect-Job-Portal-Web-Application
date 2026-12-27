@@ -7,9 +7,8 @@
     .home-page {
         background: #f5f6fb;
         overflow: hidden;
+        color: #26334d;
     }
-
-    /* Hero Section */
 
     .hero-section {
         position: relative;
@@ -55,7 +54,7 @@
         padding: 10px 17px;
         border: 1px solid rgba(255,255,255,.25);
         background: rgba(255,255,255,.10);
-        color: #e3e9ff;
+        color: #ffffff;
         border-radius: 30px;
         font-size: 12px;
         font-weight: 700;
@@ -69,16 +68,17 @@
         letter-spacing: -2px;
         line-height: 1.12;
         margin-bottom: 20px;
+        color: #ffffff;
     }
 
     .hero-title span {
-        color: #b9c5ff;
+        color: #dbeafe;
     }
 
     .hero-description {
         max-width: 570px;
-        color: #d9e0f5;
-        font-size: 16px;
+        color: #f1f5ff;
+        font-size: 17px;
         line-height: 1.9;
         margin-bottom: 25px;
     }
@@ -104,8 +104,6 @@
         box-shadow: 0 12px 25px rgba(0,0,0,.15);
     }
 
-    /* Hero Visual */
-
     .hero-visual {
         position: relative;
         padding: 25px;
@@ -123,7 +121,8 @@
 
     .hero-visual-card h5 {
         font-weight: 800;
-        color: white;
+        color: #ffffff;
+        font-size: 20px;
     }
 
     .hero-feature {
@@ -152,17 +151,15 @@
 
     .hero-feature strong {
         display: block;
-        font-size: 14px;
-        color: white;
+        font-size: 15px;
+        color: #ffffff;
         margin-bottom: 4px;
     }
 
     .hero-feature small {
-        color: #d5dcf2;
-        font-size: 12px;
+        color: #e5eaff;
+        font-size: 13px;
     }
-
-    /* Benefits */
 
     .benefits-section {
         padding: 32px 0;
@@ -192,24 +189,22 @@
 
     .benefit-item strong {
         display: block;
-        color: #263d78;
-        font-size: 13px;
+        color: #172747;
+        font-size: 14px;
         margin-bottom: 3px;
     }
 
     .benefit-item small {
-        color: #78839a;
-        font-size: 11px;
+        color: #596780;
+        font-size: 12px;
     }
-
-    /* Jobs Section */
 
     .jobs-section {
         padding: 85px 0;
     }
 
     .section-label {
-        color: #6656bd;
+        color: #51469d;
         font-size: 12px;
         font-weight: 800;
         letter-spacing: 2px;
@@ -217,18 +212,17 @@
 
     .section-heading {
         color: #172747;
-        font-size: clamp(27px, 4vw, 37px);
+        font-size: clamp(28px, 4vw, 38px);
         font-weight: 850;
         letter-spacing: -.8px;
+        line-height: 1.3;
     }
 
     .section-description {
-        color: #78839a;
+        color: #596780;
         font-size: 15px;
         line-height: 1.8;
     }
-
-    /* Search Panel */
 
     .search-panel {
         position: relative;
@@ -242,20 +236,20 @@
 
     .search-panel-title {
         color: #172747;
-        font-size: 19px;
+        font-size: 21px;
         font-weight: 800;
         margin-bottom: 6px;
     }
 
     .search-panel-description {
-        color: #78839a;
-        font-size: 13px;
+        color: #596780;
+        font-size: 14px;
         margin-bottom: 22px;
     }
 
     .search-panel label {
-        color: #34415c;
-        font-size: 13px;
+        color: #26334d;
+        font-size: 14px;
         font-weight: 700;
         margin-bottom: 8px;
     }
@@ -265,14 +259,21 @@
         min-height: 47px;
         border: 1px solid #dfe3ed;
         border-radius: 9px;
-        font-size: 13px;
+        font-size: 14px;
         padding: 10px 13px;
+        color: #26334d;
+        background-color: #ffffff;
     }
 
     .search-panel .form-control:focus,
     .search-panel .form-select:focus {
         border-color: #6656bd;
         box-shadow: 0 0 0 .2rem rgba(102,86,189,.12);
+    }
+
+    .search-panel .form-control::placeholder {
+        color: #78839a;
+        opacity: 1;
     }
 
     .search-submit {
@@ -282,7 +283,7 @@
         color: white;
         border: none;
         border-radius: 9px;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 750;
         transition: .3s ease;
     }
@@ -306,8 +307,6 @@
         color: #263d78;
         text-decoration: underline;
     }
-
-    /* Job Cards */
 
     .jobs-topline {
         margin-bottom: 25px;
@@ -392,8 +391,8 @@
     }
 
     .job-title {
-        color: #1c2944;
-        font-size: 19px;
+        color: #172747;
+        font-size: 20px;
         font-weight: 800;
         line-height: 1.4;
         margin-bottom: 7px;
@@ -401,15 +400,15 @@
     }
 
     .company-name {
-        color: #6656bd;
+        color: #51469d;
         font-size: 14px;
         font-weight: 700;
         margin-bottom: 15px;
     }
 
     .job-description {
-        color: #78839a;
-        font-size: 12px;
+        color: #596780;
+        font-size: 13px;
         line-height: 1.8;
         margin-bottom: 15px;
     }
@@ -423,8 +422,8 @@
         display: flex;
         align-items: flex-start;
         gap: 9px;
-        color: #778198;
-        font-size: 12px;
+        color: #596780;
+        font-size: 13px;
         margin-bottom: 12px;
     }
 
@@ -434,7 +433,7 @@
     }
 
     .job-detail strong {
-        color: #34415c;
+        color: #26334d;
         font-weight: 700;
     }
 
@@ -452,7 +451,7 @@
         text-decoration: none;
         padding: 13px;
         border-radius: 9px;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 750;
         margin-top: 16px;
         transition: .3s ease;
@@ -464,8 +463,6 @@
         transform: translateY(-2px);
         box-shadow: 0 8px 17px rgba(67,61,150,.2);
     }
-
-    /* Empty State */
 
     .empty-state {
         background: white;
@@ -494,7 +491,7 @@
     }
 
     .empty-state p {
-        color: #78839a;
+        color: #596780;
         font-size: 14px;
     }
 
@@ -515,17 +512,13 @@
         color: white;
     }
 
-    /* Animations */
-
     @keyframes heroGradient {
         0% {
             background-position: 0% 50%;
         }
-
         50% {
             background-position: 100% 50%;
         }
-
         100% {
             background-position: 0% 50%;
         }
@@ -535,16 +528,12 @@
         0%, 100% {
             transform: translateY(0);
         }
-
         50% {
             transform: translateY(-9px);
         }
     }
 
-    /* Responsive */
-
     @media(max-width: 991px) {
-
         .hero-section {
             padding: 75px 0;
         }
@@ -560,11 +549,9 @@
         .jobs-section {
             padding: 65px 0;
         }
-
     }
 
     @media(max-width: 767px) {
-
         .hero-section {
             padding: 65px 0;
         }
@@ -574,7 +561,7 @@
         }
 
         .hero-description {
-            font-size: 14px;
+            font-size: 15px;
         }
 
         .hero-visual {
@@ -602,6 +589,51 @@
             padding: 22px;
         }
 
+        .hero-title {
+            font-size: 39px !important;
+        }
+
+        .section-heading {
+            font-size: 28px !important;
+        }
+
+        .hero-visual-card {
+            padding: 22px;
+        }
+    }
+
+    /* TEXT VISIBILITY IMPROVEMENTS */
+
+    .home-page .hero-section .hero-content .hero-title {
+        color: #ffffff !important;
+        font-size: clamp(40px, 5vw, 64px) !important;
+        font-weight: 850 !important;
+        line-height: 1.2 !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .home-page .hero-section .hero-title span {
+        color: #dbeafe !important;
+    }
+
+    .home-page .hero-section .hero-description {
+        color: #f1f5ff !important;
+        font-size: 17px !important;
+        line-height: 1.9 !important;
+    }
+
+    .home-page .hero-section .hero-label {
+        color: #ffffff !important;
+    }
+
+    .home-page .hero-section .hero-visual-card h5,
+    .home-page .hero-section .hero-feature strong {
+        color: #ffffff !important;
+    }
+
+    .home-page .hero-section .hero-visual-card p,
+    .home-page .hero-section .hero-feature small {
+        color: #e5eaff !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -618,19 +650,13 @@
     }
 </style>
 
-
 <div class="home-page">
 
-    <!-- HERO SECTION -->
-
     <section class="hero-section">
-
         <div class="container hero-content">
-
             <div class="row align-items-center">
 
                 <div class="col-lg-7">
-
                     <span class="hero-label">
                         ✦ YOUR NEXT OPPORTUNITY STARTS HERE
                     </span>
@@ -650,136 +676,92 @@
                         Explore Opportunities
                         <span>→</span>
                     </a>
-
                 </div>
 
-
                 <div class="col-lg-5">
-
                     <div class="hero-visual">
-
                         <div class="hero-visual-card">
 
                             <h5>Why choose us?</h5>
 
-                            <p class="small" style="color:#d5dcf2;">
+                            <p class="small" style="color:#e5eaff;">
                                 Your career journey, made simpler.
                             </p>
 
                             <div class="hero-feature">
-
                                 <div class="feature-icon">💼</div>
-
                                 <div>
                                     <strong>Explore Opportunities</strong>
                                     <small>Discover available positions</small>
                                 </div>
-
                             </div>
 
                             <div class="hero-feature">
-
                                 <div class="feature-icon">🎯</div>
-
                                 <div>
                                     <strong>Find Your Match</strong>
                                     <small>Explore roles that fit your skills</small>
                                 </div>
-
                             </div>
 
                             <div class="hero-feature">
-
                                 <div class="feature-icon">🚀</div>
-
                                 <div>
                                     <strong>Grow Your Career</strong>
                                     <small>Take your next career step</small>
                                 </div>
-
                             </div>
 
                         </div>
-
                     </div>
-
                 </div>
 
             </div>
-
         </div>
-
     </section>
 
-
-    <!-- BENEFITS SECTION -->
-
     <section class="benefits-section">
-
         <div class="container">
-
             <div class="row g-3">
 
                 <div class="col-md-4">
-
                     <div class="benefit-item">
-
                         <div class="benefit-icon">🔎</div>
-
                         <div>
                             <strong>Easy Job Search</strong>
                             <small>Find relevant opportunities quickly</small>
                         </div>
-
                     </div>
-
                 </div>
 
                 <div class="col-md-4">
-
                     <div class="benefit-item">
-
                         <div class="benefit-icon">🏢</div>
-
                         <div>
                             <strong>Connect with Employers</strong>
                             <small>Explore opportunities from companies</small>
                         </div>
-
                     </div>
-
                 </div>
 
                 <div class="col-md-4">
-
                     <div class="benefit-item">
-
                         <div class="benefit-icon">📈</div>
-
                         <div>
                             <strong>Track Applications</strong>
                             <small>Stay updated on your applications</small>
                         </div>
-
                     </div>
-
                 </div>
 
             </div>
-
         </div>
-
     </section>
 
-
-    <!-- JOBS SECTION -->
-
     <section class="jobs-section" id="featured-jobs">
-
         <div class="container">
 
             <div class="text-center mb-5">
-
                 <span class="section-label">
                     EXPLORE CAREER OPTIONS
                 </span>
@@ -792,11 +774,7 @@
                     Explore available positions and take the first step
                     towards your dream career.
                 </p>
-
             </div>
-
-
-            <!-- SEARCH PANEL -->
 
             <form method="GET"
                   action="{% url 'home' %}"
@@ -810,16 +788,10 @@
                     Search by keyword, location, job type or company.
                 </p>
 
-
                 <div class="row g-3">
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label for="search">
-                            Job Title or Keywords
-                        </label>
-
+                        <label for="search">Job Title or Keywords</label>
                         <input
                             type="text"
                             name="search"
@@ -828,16 +800,10 @@
                             placeholder="e.g. Python, Developer"
                             value="{{ search_query }}"
                         >
-
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label for="location">
-                            Location
-                        </label>
-
+                        <label for="location">Location</label>
                         <input
                             type="text"
                             name="location"
@@ -846,23 +812,13 @@
                             placeholder="e.g. Pune, Mumbai"
                             value="{{ location }}"
                         >
-
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
+                        <label for="job_type">Job Type</label>
+                        <select name="job_type" id="job_type" class="form-select">
 
-                        <label for="job_type">
-                            Job Type
-                        </label>
-
-                        <select name="job_type"
-                                id="job_type"
-                                class="form-select">
-
-                            <option value="">
-                                All Job Types
-                            </option>
+                            <option value="">All Job Types</option>
 
                             <option value="full_time"
                                 {% if selected_job_type == 'full_time' %}selected{% endif %}>
@@ -885,16 +841,10 @@
                             </option>
 
                         </select>
-
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label for="company">
-                            Company Name
-                        </label>
-
+                        <label for="company">Company Name</label>
                         <input
                             type="text"
                             name="company"
@@ -903,51 +853,32 @@
                             placeholder="e.g. Tech Solutions"
                             value="{{ company_name }}"
                         >
-
                     </div>
 
-
                     <div class="col-md-12 mt-4">
-
                         <div class="row align-items-center g-2">
 
                             <div class="col-md-3">
-
-                                <button type="submit"
-                                        class="search-submit">
-
+                                <button type="submit" class="search-submit">
                                     🔍 Search Jobs
-
                                 </button>
-
                             </div>
 
                             <div class="col-md-3">
-
-                                <a href="{% url 'home' %}"
-                                   class="clear-filter">
-
+                                <a href="{% url 'home' %}" class="clear-filter">
                                     Clear All Filters
-
                                 </a>
-
                             </div>
 
                         </div>
-
                     </div>
 
                 </div>
-
             </form>
-
-
-            <!-- JOB LIST HEADER -->
 
             <div class="jobs-topline d-flex justify-content-between align-items-center flex-wrap gap-3">
 
                 <div>
-
                     <h4 class="fw-bold mb-1" style="color:#172747;">
                         Available Jobs
                     </h4>
@@ -955,7 +886,6 @@
                     <p class="text-muted small mb-0">
                         Explore opportunities that match your interests.
                     </p>
-
                 </div>
 
                 <span class="jobs-count">
@@ -964,29 +894,20 @@
 
             </div>
 
-
-            <!-- JOB CARDS -->
-
             <div class="row g-4">
 
                 {% for job in jobs %}
 
                 <div class="col-lg-4 col-md-6">
-
                     <div class="job-card">
 
                         <div class="job-card-top">
-
-                            <div class="company-icon">
-                                💼
-                            </div>
+                            <div class="company-icon">💼</div>
 
                             <span class="job-type">
                                 {{ job.get_job_type_display }}
                             </span>
-
                         </div>
-
 
                         <h5 class="job-title">
                             {{ job.title }}
@@ -996,99 +917,63 @@
                             {{ job.company.company_name }}
                         </p>
 
-
                         {% if job.description %}
-
                             <p class="job-description">
                                 {{ job.description|truncatechars:115 }}
                             </p>
-
                         {% endif %}
-
 
                         <hr class="job-divider">
 
-
                         <p class="job-detail">
-
                             <span class="job-detail-icon">📍</span>
-
                             <span>
                                 <strong>Location:</strong>
                                 {{ job.location }}
                             </span>
-
                         </p>
 
-
                         <p class="job-detail">
-
                             <span class="job-detail-icon">💰</span>
-
                             <span>
-
                                 <strong>Salary:</strong>
-
                                 {% if job.salary %}
                                     ₹{{ job.salary|floatformat:2 }}
                                 {% else %}
                                     Not specified
                                 {% endif %}
-
                             </span>
-
                         </p>
 
-
                         <p class="job-detail">
-
                             <span class="job-detail-icon">📅</span>
-
                             <span>
-
                                 <strong>Deadline:</strong>
-
                                 {% if job.deadline %}
                                     {{ job.deadline|date:"d M Y" }}
                                 {% else %}
                                     Not specified
                                 {% endif %}
-
                             </span>
-
                         </p>
 
-
                         <div class="job-card-footer">
-
                             <a href="{% url 'job_detail' job.id %}"
                                class="details-button">
-
                                 View Job Details
-
                                 <span>→</span>
-
                             </a>
-
                         </div>
 
                     </div>
-
                 </div>
-
 
                 {% empty %}
 
-
-                <!-- NO JOBS FOUND -->
-
                 <div class="col-12">
-
                     <div class="empty-state">
 
-                        <div class="empty-icon">
-                            🔎
-                        </div>
+                        <div class="empty-icon">🔎</div>
 
                         <h4>No Matching Jobs Found</h4>
 
@@ -1097,24 +982,17 @@
                             Try changing your keywords or filters.
                         </p>
 
-                        <a href="{% url 'home' %}"
-                           class="empty-button">
-
+                        <a href="{% url 'home' %}" class="empty-button">
                             Clear All Filters
-
                         </a>
 
                     </div>
-
                 </div>
-
 
                 {% endfor %}
 
             </div>
-
         </div>
-
     </section>
 
 </div>
